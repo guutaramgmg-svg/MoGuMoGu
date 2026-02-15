@@ -1,0 +1,4 @@
+repository "MoGuMoGu@mottysf@cloud"
+  path "/"
+    br "/main"
+    co "/main"
