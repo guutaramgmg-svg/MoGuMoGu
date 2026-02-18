@@ -34,7 +34,4 @@ public class GameManager : MonoBehaviour
         Debug.Log(Quest + "-" + Stage);
     }
 
-
-
-
 }
