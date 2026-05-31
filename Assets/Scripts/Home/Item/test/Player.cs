@@ -28,7 +28,7 @@ public class Player : MonoBehaviour,IDropHandler
     {
         hp = 70;
 
-        hand = FindObjectOfType<Hand>();
+        hand = FindAnyObjectByType<Hand>();
         PlayerID = 100;
     }
 
@@ -52,7 +52,7 @@ public class Player : MonoBehaviour,IDropHandler
         else if (testHp > maxHp) MyHp = maxHp;
         else MyHp = testHp;
 
-        Debug.Log("Œ»İ‚ÌHp‚Í" + MyHp + "‚Å‚·");
+        Debug.Log("ï¿½ï¿½ï¿½İ‚ï¿½Hpï¿½ï¿½" + MyHp + "ï¿½Å‚ï¿½");
 
     }
 
@@ -80,8 +80,8 @@ public class Player : MonoBehaviour,IDropHandler
 
     public void OnPlayerProfile()
     {
-        Debug.Log("UŒ‚—Í‚Í" + MyAtk + "‚Å‚·");
-        Debug.Log("ŠƒAƒCƒeƒ€‚Í" + MyItems.Count + "‚Å‚·B");
+        Debug.Log("ï¿½Uï¿½ï¿½ï¿½Í‚ï¿½" + MyAtk + "ï¿½Å‚ï¿½");
+        Debug.Log("ï¿½ï¿½ï¿½ï¿½ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½" + MyItems.Count + "ï¿½Å‚ï¿½ï¿½B");
     }
 
     public void OnDrop(PointerEventData eventData)
@@ -90,7 +90,7 @@ public class Player : MonoBehaviour,IDropHandler
 
         Food food = gotItem as Food;
 
-        //ƒQƒbƒg‚µ‚½ƒAƒCƒeƒ€‚ªFood‚È‚çH‚×‚é
+        //ï¿½Qï¿½bï¿½gï¿½ï¿½ï¿½ï¿½ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½Foodï¿½È‚ï¿½Hï¿½×‚ï¿½
         if (food != null)
         {
             food.Eat(this);

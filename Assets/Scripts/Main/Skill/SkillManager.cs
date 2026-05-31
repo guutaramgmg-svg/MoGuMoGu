@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class SkillManager : MonoBehaviour
 {
-    //“r’†
-    [SerializeField] GameObject SKballPrefab = default;
+    //ï¿½rï¿½ï¿½
+    //[SerializeField] GameObject SKballPrefab = default;
 
     public int SkNo;
     public int bonus;
@@ -25,11 +25,11 @@ public class SkillManager : MonoBehaviour
     {
         SK01_BG.SetActive(false);
     }
-    //ƒXƒLƒ‹‚ğŠJn‚·‚é
+    //ï¿½Xï¿½Lï¿½ï¿½ï¿½ï¿½ï¿½Jï¿½nï¿½ï¿½ï¿½ï¿½
     public void SkillStart(int skillNo)
     {
 //        SkNo = skillNo;
-        Debug.Log("skillƒXƒ^[ƒg");
+        Debug.Log("skillï¿½Xï¿½^ï¿½[ï¿½g");
         StartCoroutine(SkillBegin(skillNo));
     }
 
@@ -46,7 +46,7 @@ public class SkillManager : MonoBehaviour
         if (skillNo == 1)
         {
             SK01_BG.SetActive(true);
-            //‚±‚±‚©‚çƒXƒLƒ‹ƒXƒ^[ƒg
+            //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Xï¿½Lï¿½ï¿½ï¿½Xï¿½^ï¿½[ï¿½g
             int[] SK01 = new int[8];
             for (int i = 0; i < 8; i++)
             {

@@ -15,36 +15,25 @@ public class SlotGrid : MonoBehaviour
     {
         get
         {
-            SlotGrid[] instances = null;
             if (instance == null)
             {
-                instances = FindObjectsOfType<SlotGrid>();
-                if (instances.Length == 0)
+                instance = FindFirstObjectByType<SlotGrid>();
+
+                if (instance == null)
                 {
-                    Debug.LogError("SlotGrid‚ÌƒCƒ“ƒXƒ^ƒ“ƒX‚ª‘¶İ‚µ‚Ü‚¹‚ñ");
-                    return null;
-                }
-                else if (instances.Length > 1)
-                {
-                    Debug.LogError("SlotGrid‚ÌƒCƒ“ƒXƒ^ƒ“ƒX‚ª•¡”‘¶İ‚µ‚Ü‚·");
-                    return null;
-                }
-                else
-                {
-                    instance = instances[0];
+                    Debug.LogError("SlotGrid instance not found.");
                 }
             }
-            return instance;
-        }
 
+        return instance;
+       }
     }
-
     #endregion Singleton
 
     [SerializeField]
     private GameObject slotPrefab;
 
-    //ƒXƒƒbƒg‚Ì”
+    //ï¿½Xï¿½ï¿½ï¿½bï¿½gï¿½Ìï¿½
     private int slotNumber = 50;
 
     [SerializeField]
@@ -56,10 +45,10 @@ public class SlotGrid : MonoBehaviour
     [SerializeField]
     private List<Slot> allSlots;
 
-    //savemanagerŠÖ˜A
+    //savemanagerï¿½Ö˜A
     SaveManager saveManager;
 
-    //íœƒ‚[ƒh
+    //ï¿½íœï¿½ï¿½ï¿½[ï¿½h
     [SerializeField]
     private GameObject DelModePanel;
 
@@ -105,10 +94,10 @@ public class SlotGrid : MonoBehaviour
         GetItems();
         GetPslotOne();
 
-        //ŠJn‚Æ“¯‚ÉƒXƒƒbƒg‚ğì¬
+        //ï¿½Jï¿½nï¿½Æ“ï¿½ï¿½ï¿½ï¿½ÉƒXï¿½ï¿½ï¿½bï¿½gï¿½ï¿½ï¿½ì¬
         for (int i = 0; i < slotNumber; i++)
         {
-            //‹óƒXƒƒbƒg‚Ìì¬
+            //ï¿½ï¿½Xï¿½ï¿½ï¿½bï¿½gï¿½Ìì¬
             GameObject slotObj = Instantiate(slotPrefab, this.transform);
             Slot slot = slotObj.GetComponent<Slot>();
             slot.slotID = i;
@@ -123,17 +112,17 @@ public class SlotGrid : MonoBehaviour
 
         }
 
-        //ƒAƒCƒeƒ€‚ªƒXƒƒbƒg‚æ‚è­‚È‚¢ê‡
+        //ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½Xï¿½ï¿½ï¿½bï¿½gï¿½ï¿½è­ï¿½È‚ï¿½ï¿½ê‡
         if (allSlots.Count > allItems.Count)
         {
             int addItem = allSlots.Count - allItems.Count;
 
-            Debug.Log("ƒXƒƒbƒg‚Ì‚ª‘½‚¢:" + addItem);
+            Debug.Log("ï¿½Xï¿½ï¿½ï¿½bï¿½gï¿½Ì‚ï¿½ï¿½ï¿½ï¿½ï¿½:" + addItem);
 
             for (int i = 0; i < addItem; i++)
             {
 
-                Debug.Log("’Ç‰Á‚·‚é");
+                Debug.Log("ï¿½Ç‰ï¿½ï¿½ï¿½ï¿½ï¿½");
 
                 PreAddItem(nullItem);
                 AddItem(nullItem);
@@ -144,7 +133,7 @@ public class SlotGrid : MonoBehaviour
 
 
 
-        //íœƒ‚[ƒh
+        //ï¿½íœï¿½ï¿½ï¿½[ï¿½h
         NormalMode();
 
     }
@@ -175,7 +164,7 @@ public class SlotGrid : MonoBehaviour
 
     }
 
-    //ƒAƒCƒeƒ€”z—ñ‚ªƒXƒƒbƒg”z—ñ‚æ‚è­‚È‚¢ê‡AƒAƒCƒeƒ€”z—ñ‚Énull‚ğ’Ç‰Á‚·‚éB
+    //ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½zï¿½ñ‚ªƒXï¿½ï¿½ï¿½bï¿½gï¿½zï¿½ï¿½ï¿½è­ï¿½È‚ï¿½ï¿½ê‡ï¿½Aï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½zï¿½ï¿½ï¿½nullï¿½ï¿½Ç‰ï¿½ï¿½ï¿½ï¿½ï¿½B
     public void PreAddItem(Item item)
     {
 
@@ -198,7 +187,7 @@ public class SlotGrid : MonoBehaviour
 
 
 
-    //ƒTƒ“ƒvƒ‹
+    //ï¿½Tï¿½ï¿½ï¿½vï¿½ï¿½
     public void OntestButton()
     {
         int cardID = 1;
@@ -229,7 +218,7 @@ public class SlotGrid : MonoBehaviour
         }
         else
         {
-            Debug.Log("‚±‚êˆÈãƒAƒCƒeƒ€‚ğæ“¾‚Å‚«‚Ü‚¹‚ñ");
+            Debug.Log("ï¿½ï¿½ï¿½ï¿½Èï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½æ“¾ï¿½Å‚ï¿½ï¿½Ü‚ï¿½ï¿½ï¿½");
         }
         saveManager.SetItems(allItems);
 
@@ -237,7 +226,7 @@ public class SlotGrid : MonoBehaviour
 
 
 
-    //‘I‘ğíœ
+    //ï¿½Iï¿½ï¿½ï¿½íœ
     public void DelDone()
     {
 
@@ -298,7 +287,6 @@ public class SlotGrid : MonoBehaviour
         if (item == nullItem) return;
 
         //        nullItem
-        Debug.Log("Ú×•\¦");
         ItemDetails.SetActive(true);
 
         //        DetailsName.GetComponent<Text>.text = name.ToString(); 
@@ -310,46 +298,45 @@ public class SlotGrid : MonoBehaviour
     }
     public void ItemDetailOFF()
     {
-        Debug.Log("Ú×”ñ•\¦");
         ItemDetails.SetActive(false);
     }
 
 
-    //ƒXƒƒbƒg‚ğƒ`ƒFƒ“ƒW‚·‚é
+    //ï¿½Xï¿½ï¿½ï¿½bï¿½gï¿½ï¿½ï¿½`ï¿½Fï¿½ï¿½ï¿½Wï¿½ï¿½ï¿½ï¿½
     public void ChangeSlot(int Start, int End)
     {
         Item tmpItem = allItems[Start];
         
-        //ƒXƒ^[ƒg‚ÉƒGƒ“ƒh‚ğ“ü‚ê‚é
+        //ï¿½Xï¿½^ï¿½[ï¿½gï¿½ÉƒGï¿½ï¿½ï¿½hï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         allItems[Start] = allItems[End];
         allSlots[Start].SetItem(allItems[Start]);
 
-        //ˆêƒtƒ@ƒCƒ‹iƒXƒ^[ƒgj‚ÉƒGƒ“ƒh‚É“ü‚ê‚é‚ğ“ü‚ê‚é
+        //ï¿½êï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½iï¿½Xï¿½^ï¿½[ï¿½gï¿½jï¿½ÉƒGï¿½ï¿½ï¿½hï¿½É“ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         allItems[End] = tmpItem;
         allSlots[End].SetItem(allItems[End]);
 
         Debug.Log("testtest");
 
-        //ƒf[ƒ^‚ğXV
+        //ï¿½fï¿½[ï¿½^ï¿½ï¿½ï¿½Xï¿½V
         saveManager.SetItems(allItems);
     }
-    //“r’†
-    //ƒvƒŒƒCƒ„[‚Æƒ`ƒFƒ“ƒW‚·‚é
+    //ï¿½rï¿½ï¿½
+    //ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½Æƒ`ï¿½Fï¿½ï¿½ï¿½Wï¿½ï¿½ï¿½ï¿½
     public void ChangePSlot(int Slot)
     {
         Item tmpItem = allItems[Slot];
 
         Debug.Log(PSlot.GetComponent<PSlot>().MyItem.MyItemName);
 
-        //ƒvƒŒƒCƒ„[‚ÌƒAƒCƒeƒ€‚ğƒXƒƒbƒg‚É“ü‚ê‚é
+        //ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½ÌƒAï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½Xï¿½ï¿½ï¿½bï¿½gï¿½É“ï¿½ï¿½ï¿½ï¿½
         allItems[Slot] = PSlot.GetComponent<PSlot>().MyItem;
         allSlots[Slot].SetItem(allItems[Slot]);
         
-        //ƒvƒŒƒCƒ„[‚ğƒAƒCƒeƒ€‚ğXV‚·‚é
+        //ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½Xï¿½Vï¿½ï¿½ï¿½ï¿½
         PSlot.GetComponent<PSlot>().SetItem(tmpItem);
         saveManager.SetPslotOne(tmpItem);
 
-        //ƒf[ƒ^‚ğXV
+        //ï¿½fï¿½[ï¿½^ï¿½ï¿½ï¿½Xï¿½V
 
         saveManager.SetItems(allItems);
 

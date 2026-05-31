@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class SoundManager : MonoBehaviour
 {
-    // ‰¹‚ğ–Â‚ç‚·
-    // EAudioSource : ƒXƒs[ƒJ[
-    // EAudioClip : CD/ƒJƒZƒbƒg
+    // ï¿½ï¿½ï¿½ï¿½Â‚ç‚·
+    // ï¿½EAudioSource : ï¿½Xï¿½sï¿½[ï¿½Jï¿½[
+    // ï¿½EAudioClip : CD/ï¿½Jï¿½Zï¿½bï¿½g
 
     // BGM
     [SerializeField] AudioSource audioSourceBGM = default;
@@ -24,13 +24,13 @@ public class SoundManager : MonoBehaviour
 
     public enum SE
     {
-        Touch, //Ball‚ÉG‚ê‚½‚Ì‰¹
-        Destroy,//Ball‚ªÁ‚¦‚é‚Ì‰¹
+        Touch, //Ballï¿½ÉGï¿½ê‚½ï¿½ï¿½ï¿½Ì‰ï¿½
+        Destroy,//Ballï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½éï¿½Ì‰ï¿½
     }
 
 
-    // ƒVƒ“ƒOƒ‹ƒgƒ“‚É‚µ‚Ä‚â‚é
-    //EƒQ[ƒ€“à‚É‚½‚¾‚P‚Â‚¾‚¯‚Ì‚à‚Ì
+    // ï¿½Vï¿½ï¿½ï¿½Oï¿½ï¿½ï¿½gï¿½ï¿½ï¿½É‚ï¿½ï¿½Ä‚ï¿½ï¿½
+    //ï¿½Eï¿½Qï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½É‚ï¿½ï¿½ï¿½ï¿½Pï¿½Â‚ï¿½ï¿½ï¿½ï¿½Ì‚ï¿½ï¿½ï¿½
 
     public static SoundManager instance;
     
@@ -61,5 +61,5 @@ public class SoundManager : MonoBehaviour
     public void PlaySE(SE se)
     {
         audioSourceSE.PlayOneShot(seClips[(int)se]);
-  @}
+  }
 }

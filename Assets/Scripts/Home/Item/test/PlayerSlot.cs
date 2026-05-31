@@ -14,17 +14,17 @@ public class PlayerSlot : Slot
     protected override void  Start()
     {
         base.Start();
-        MyPlayer = FindObjectOfType<Player>();
+        MyPlayer = FindAnyObjectByType<Player>();
     }
 
     public override void SetItem(Item item)
     {
         Debug.Log(MyItem);
-//íœ‚Í‚µ‚È‚­‚È‚Á‚½
-        //ŒÃ‚¢ƒAƒCƒeƒ€‚ğíœ
+//ï¿½íœï¿½Í‚ï¿½ï¿½È‚ï¿½ï¿½È‚ï¿½ï¿½ï¿½
+        //ï¿½Ã‚ï¿½ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½íœ
         // MyPlayer.Removeitem(MyItem);
 
-        //V‚µ‚¢ƒAƒCƒeƒ€‚ğƒZƒbƒg
+        //ï¿½Vï¿½ï¿½ï¿½ï¿½ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½Zï¿½bï¿½g
         // MyPlayer.SetItem(item);
 
         base.SetItem(item);

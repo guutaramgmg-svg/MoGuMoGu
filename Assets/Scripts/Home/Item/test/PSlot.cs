@@ -21,10 +21,10 @@ public class PSlot : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IDra
     [SerializeField]
     protected Image itemImage;
 
-    //•¡»ƒIƒuƒWƒFƒNƒg
+    //ï¿½ï¿½ï¿½ï¿½ï¿½Iï¿½uï¿½Wï¿½Fï¿½Nï¿½g
     private GameObject draggingObj;
 
-    //•¡»Œ³ƒIƒuƒWƒFƒNƒg
+    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Iï¿½uï¿½Wï¿½Fï¿½Nï¿½g
     [SerializeField]
     private GameObject itemImageObj;
 
@@ -33,10 +33,10 @@ public class PSlot : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IDra
     public int slotID;
 
 
-    //nullƒAƒCƒeƒ€‚Ìê‡AˆÚ“®‚Å‚«‚È‚­‚³‚¹‚½
+    //nullï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½Ìê‡ï¿½Aï¿½Ú“ï¿½ï¿½Å‚ï¿½ï¿½È‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public bool nullItem;
 
-    //Ú×‚ğŠJ‚­‚©‚Ç‚¤‚©
+    //ï¿½Ú×‚ï¿½ï¿½Jï¿½ï¿½ï¿½ï¿½ï¿½Ç‚ï¿½ï¿½ï¿½
     public bool DetailOpen;
     private string ItemName;
     private Sprite ItemImage;
@@ -56,9 +56,9 @@ public class PSlot : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IDra
     {        
         DelSelect = false;
 
-        //‰Šú‰» -- ƒnƒ“ƒh‚Ìİ’è
-        canvasTransform = FindObjectOfType<Canvas>().transform;
-        hand = FindObjectOfType<Hand>();
+        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ -- ï¿½nï¿½ï¿½ï¿½hï¿½Ìİ’ï¿½
+        canvasTransform = FindAnyObjectByType<Canvas>().transform;
+        hand = FindAnyObjectByType<Hand>();
 
         //if (MyItem == null) itemImage.color = new Color(0, 0, 0, 0);
 
@@ -68,7 +68,7 @@ public class PSlot : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IDra
     public void OnPointerDown(PointerEventData eventData)
     {
 
-        Debug.Log("ƒNƒŠƒbƒN‚³‚ê‚½‚æ");
+        Debug.Log("ï¿½Nï¿½ï¿½ï¿½bï¿½Nï¿½ï¿½ï¿½ê‚½ï¿½ï¿½");
         Debug.Log(item.MyItemNo);
         Debug.Log(item.MyItemName);
 
@@ -78,24 +78,24 @@ public class PSlot : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IDra
     /*
         public void OnBeginDrag(PointerEventData eventData)
         {
-            Debug.Log("ƒhƒ‰ƒbƒOŠJn");
+            Debug.Log("ï¿½hï¿½ï¿½ï¿½bï¿½Oï¿½Jï¿½n");
 
         }
 
         public void OnDrag(PointerEventData eventData)
         {
-            Debug.Log("ƒhƒ‰ƒbƒO");
+            Debug.Log("ï¿½hï¿½ï¿½ï¿½bï¿½O");
         }
 
         public void OnDrop(PointerEventData eventData)
         {
-            Debug.Log("ƒhƒƒbƒv");
+            Debug.Log("ï¿½hï¿½ï¿½ï¿½bï¿½v");
 
 
         }
         public void OnEndDrag(PointerEventData eventData)
         {
-            Debug.Log("ƒhƒ‰ƒbƒOI—¹");
+            Debug.Log("ï¿½hï¿½ï¿½ï¿½bï¿½Oï¿½Iï¿½ï¿½");
 
         }
 
@@ -113,29 +113,29 @@ public class PSlot : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IDra
 
         if (item.MyItemNo == 0)
         {
-            Debug.Log("null‚ª“ü‚Á‚Ä‚é");
+            Debug.Log("nullï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½");
             nullItem = true;
             return;
         }
         nullItem = false;
 
 
-        //ƒAƒCƒeƒ€‚ª“ü‚Á‚Ä‚é‚©Šm”F
+        //ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä‚é‚©ï¿½mï¿½F
         if (MyItem == null) return;
-        Debug.Log("ƒhƒ‰ƒbƒOŠJn");
+        Debug.Log("ï¿½hï¿½ï¿½ï¿½bï¿½Oï¿½Jï¿½n");
 
         //       DetailOpen = false;
 
-        //ƒAƒCƒeƒ€‚ÌƒCƒ[ƒW‚ğ•¡»
+        //ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ÌƒCï¿½ï¿½ï¿½[ï¿½Wï¿½ğ•¡ï¿½
         draggingObj = Instantiate(itemImageObj, canvasTransform);
 
-        //•¡»‚ğÅ‘O–Ê‚É”z’u
+        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å‘Oï¿½Ê‚É”zï¿½u
         draggingObj.transform.SetAsLastSibling();
 
-        //•¡»Œ³‚ÌF‚ğˆÃ‚­‚·‚é
+        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÌFï¿½ï¿½ï¿½Ã‚ï¿½ï¿½ï¿½ï¿½ï¿½
         itemImage.color = Color.gray;
 
-        //’‡‰îl‚ÉƒAƒCƒeƒ€‚ğ“n‚·
+        //ï¿½ï¿½ï¿½ï¿½lï¿½ÉƒAï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½nï¿½ï¿½
         hand.SetGrabbingItemStart(MyItem, slotID);
 
     }
@@ -152,12 +152,12 @@ public class PSlot : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IDra
 
 
         if (MyItem == null) return;
-        Debug.Log("ƒhƒ‰ƒbƒO’†");
+        Debug.Log("ï¿½hï¿½ï¿½ï¿½bï¿½Oï¿½ï¿½");
 
         //       DetailOpen = false;
 
-        //ƒ}ƒ‹ƒ`ƒ^ƒbƒv‚É‘Î‰‚·‚éˆ×eventData‚ğg‚¤
-        //•¡»‚ğƒ|ƒCƒ“ƒ^[‚ğ’Ç]
+        //ï¿½}ï¿½ï¿½ï¿½`ï¿½^ï¿½bï¿½vï¿½É‘Î‰ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½eventDataï¿½ï¿½ï¿½gï¿½ï¿½
+        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½|ï¿½Cï¿½ï¿½ï¿½^ï¿½[ï¿½ï¿½Ç]
         draggingObj.transform.position
             = eventData.position + new Vector2(20, 20);
 
@@ -173,10 +173,10 @@ public class PSlot : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IDra
 
         if (!hand.IsHavingItem()) return;
 
-        //’‡‰îl‚©‚çƒAƒCƒeƒ€‚ğó‚¯æ‚é
+        //ï¿½ï¿½ï¿½ï¿½lï¿½ï¿½ï¿½ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½ó‚¯ï¿½ï¿½
         Item gotItem = hand.GetGrabbingItem();
 
-        //‚à‚Æ‚à‚Æ‚Á‚Ä‚¢‚½ƒAƒCƒeƒ€‚ğ’‡‰îl‚É“n‚·
+        //ï¿½ï¿½ï¿½Æ‚ï¿½ï¿½Æï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ğ’‡‰ï¿½lï¿½É“nï¿½ï¿½
         hand.SetGrabbingItemEnd(MyItem, slotID);
         SetItem(gotItem);
 
@@ -203,7 +203,7 @@ public class PSlot : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IDra
 
         Destroy(draggingObj);
 
-        //’‡‰îl‚©‚çƒAƒCƒeƒ€‚ğó‚¯æ‚é
+        //ï¿½ï¿½ï¿½ï¿½lï¿½ï¿½ï¿½ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½ó‚¯ï¿½ï¿½
 
         Item gotItem = hand.GetGrabbingItem();
         SetItem(gotItem);

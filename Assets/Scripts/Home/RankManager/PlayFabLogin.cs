@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 
 /// <summary>
-/// PlayFab‚ÌƒƒOƒCƒ“ˆ—‚ğs‚¤ƒNƒ‰ƒX
+/// PlayFabï¿½Ìƒï¿½ï¿½Oï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½sï¿½ï¿½ï¿½Nï¿½ï¿½ï¿½X
 /// </summary>
 public class PlayFabLogin : MonoBehaviour
 {
@@ -19,9 +19,9 @@ public class PlayFabLogin : MonoBehaviour
     string STATISTICS_NAME = "Quest1";
 
 
-    //ƒAƒJƒEƒ“ƒg‚ğì¬‚·‚é‚©
+    //ï¿½Aï¿½Jï¿½Eï¿½ï¿½ï¿½gï¿½ï¿½ï¿½ì¬ï¿½ï¿½ï¿½é‚©
     private bool _shouldCreateAccount;
-    //ƒƒOƒCƒ“‚Ég‚¤ID
+    //ï¿½ï¿½ï¿½Oï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½Égï¿½ï¿½ID
     private string _customID;
     public int test;
     public GameObject rowPrefab;
@@ -30,10 +30,10 @@ public class PlayFabLogin : MonoBehaviour
     public GameObject Rank;
     public Text RankDataQuestText;
     SaveManager saveManager;
-    public string Tokumei = "“½–¼‘¾˜Y";
+    public string Tokumei = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Y";
 
     //=================================================================================
-    //ƒƒOƒCƒ“ˆ—
+    //ï¿½ï¿½ï¿½Oï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     //=================================================================================
     private void Awake()
     {
@@ -116,8 +116,8 @@ public class PlayFabLogin : MonoBehaviour
     }
 
 
-    #region ƒƒOƒCƒ“
-    //ƒƒOƒCƒ“Às
+    #region ï¿½ï¿½ï¿½Oï¿½Cï¿½ï¿½
+    //ï¿½ï¿½ï¿½Oï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½s
     private void Login()
     {
         _customID = LoadCustomID();
@@ -125,72 +125,72 @@ public class PlayFabLogin : MonoBehaviour
         PlayFabClientAPI.LoginWithCustomID(request, OnLoginSuccess, OnLoginFailure);
     }
 
-    //ƒƒOƒCƒ“¬Œ÷
+    //ï¿½ï¿½ï¿½Oï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     private void OnLoginSuccess(LoginResult result)
     {
-        //ƒAƒJƒEƒ“ƒg‚ğì¬‚µ‚æ‚¤‚Æ‚µ‚½‚Ì‚ÉAID‚ªŠù‚Ég‚í‚ê‚Ä‚¢‚ÄAo—ˆ‚È‚©‚Á‚½ê‡
+        //ï¿½Aï¿½Jï¿½Eï¿½ï¿½ï¿½gï¿½ï¿½ï¿½ì¬ï¿½ï¿½ï¿½æ‚¤ï¿½Æ‚ï¿½ï¿½ï¿½ï¿½Ì‚ÉAIDï¿½ï¿½ï¿½ï¿½ï¿½Égï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ÄAï¿½oï¿½ï¿½ï¿½È‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ê‡
         if (_shouldCreateAccount && !result.NewlyCreated)
         {
-            Debug.LogWarning($"CustomId : {_customID} ‚ÍŠù‚Ég‚í‚ê‚Ä‚¢‚Ü‚·B");
-            Login();//ƒƒOƒCƒ“‚µ‚È‚¨‚µ
+            Debug.LogWarning($"CustomId : {_customID} ï¿½ÍŠï¿½ï¿½Égï¿½ï¿½ï¿½Ä‚ï¿½ï¿½Ü‚ï¿½ï¿½B");
+            Login();//ï¿½ï¿½ï¿½Oï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½È‚ï¿½ï¿½ï¿½
             return;
         }
 
-        //ƒAƒJƒEƒ“ƒgì¬‚ÉID‚ğ•Û‘¶
+        //ï¿½Aï¿½Jï¿½Eï¿½ï¿½ï¿½gï¿½ì¬ï¿½ï¿½ï¿½ï¿½IDï¿½ï¿½Û‘ï¿½
         if (result.NewlyCreated)
         {
             SetPlayerDisplayName(Tokumei);
             saveManager.SetOptionName(Tokumei);
             SaveCustomID();
         }
-        Debug.Log($"PlayFab‚ÌƒƒOƒCƒ“‚É¬Œ÷\nPlayFabId : {result.PlayFabId}, CustomId : {_customID}\nƒAƒJƒEƒ“ƒg‚ğì¬‚µ‚½‚© : {result.NewlyCreated}");
+        Debug.Log($"PlayFabï¿½Ìƒï¿½ï¿½Oï¿½Cï¿½ï¿½ï¿½Éï¿½ï¿½ï¿½\nPlayFabId : {result.PlayFabId}, CustomId : {_customID}\nï¿½Aï¿½Jï¿½Eï¿½ï¿½ï¿½gï¿½ï¿½ï¿½ì¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ : {result.NewlyCreated}");
     }
 
-    //ƒƒOƒCƒ“¸”s
+    //ï¿½ï¿½ï¿½Oï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½s
     private void OnLoginFailure(PlayFabError error)
     {
-        Debug.LogError($"PlayFab‚ÌƒƒOƒCƒ“‚É¸”s\n{error.GenerateErrorReport()}");
+        Debug.LogError($"PlayFabï¿½Ìƒï¿½ï¿½Oï¿½Cï¿½ï¿½ï¿½Éï¿½ï¿½s\n{error.GenerateErrorReport()}");
     }
 
     //=================================================================================
-    //ƒJƒXƒ^ƒ€ID‚Ìæ“¾
+    //ï¿½Jï¿½Xï¿½^ï¿½ï¿½IDï¿½Ìæ“¾
     //=================================================================================
 
-    //ID‚ğ•Û‘¶‚·‚é‚ÌKEY
+    //IDï¿½ï¿½Û‘ï¿½ï¿½ï¿½ï¿½éï¿½ï¿½KEY
     private static readonly string CUSTOM_ID_SAVE_KEY = "CUSTOM_ID_SAVE_KEY";
 
-    //ID‚ğæ“¾
+    //IDï¿½ï¿½ï¿½æ“¾
     private string LoadCustomID()
     {
-        //ID‚ğæ“¾
+        //IDï¿½ï¿½ï¿½æ“¾
         string id = PlayerPrefs.GetString(CUSTOM_ID_SAVE_KEY);
 
-        //•Û‘¶‚³‚ê‚Ä‚¢‚È‚¯‚ê‚ÎV‹K¶¬
+        //ï¿½Û‘ï¿½ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½È‚ï¿½ï¿½ï¿½ÎVï¿½Kï¿½ï¿½ï¿½ï¿½
         _shouldCreateAccount = string.IsNullOrEmpty(id);
         return _shouldCreateAccount ? GenerateCustomID() : id;
     }
 
-    //ID‚Ì•Û‘¶
+    //IDï¿½Ì•Û‘ï¿½
     private void SaveCustomID()
     {
         PlayerPrefs.SetString(CUSTOM_ID_SAVE_KEY, _customID);
     }
 
     //=================================================================================
-    //ƒJƒXƒ^ƒ€ID‚Ì¶¬
+    //ï¿½Jï¿½Xï¿½^ï¿½ï¿½IDï¿½Ìï¿½ï¿½ï¿½
     //=================================================================================
 
-    //ID‚Ég—p‚·‚é•¶š
+    //IDï¿½Égï¿½pï¿½ï¿½ï¿½é•¶ï¿½ï¿½
     private static readonly string ID_CHARACTERS = "0123456789abcdefghijklmnopqrstuvwxyz";
 
-    //ID‚ğ¶¬‚·‚é
+    //IDï¿½ğ¶ï¿½ï¿½ï¿½ï¿½ï¿½
     private string GenerateCustomID()
     {
-        int idLength = 32;//ID‚Ì’·‚³
+        int idLength = 32;//IDï¿½Ì’ï¿½ï¿½ï¿½
         StringBuilder stringBuilder = new StringBuilder(idLength);
         var random = new System.Random();
 
-        //ƒ‰ƒ“ƒ_ƒ€‚ÉID‚ğ¶¬
+        //ï¿½ï¿½ï¿½ï¿½ï¿½_ï¿½ï¿½ï¿½ï¿½IDï¿½ğ¶ï¿½
         for (int i = 0; i < idLength; i++)
         {
             stringBuilder.Append(ID_CHARACTERS[random.Next(ID_CHARACTERS.Length)]);
@@ -199,10 +199,10 @@ public class PlayFabLogin : MonoBehaviour
         return stringBuilder.ToString();
     }
 
-    #endregion ƒƒOƒCƒ“
+    #endregion ï¿½ï¿½ï¿½Oï¿½Cï¿½ï¿½
 
 
-    //‘—Mˆ—
+    //ï¿½ï¿½ï¿½Mï¿½ï¿½ï¿½ï¿½
     public void SubmitScore(int quest, int playerScore)
     {
         switch (quest)
@@ -229,7 +229,7 @@ public class PlayFabLogin : MonoBehaviour
             },
             result =>
             {
-                Debug.Log("ƒXƒRƒA‘—M " + STATISTICS_NAME + "__playerScore: " + playerScore);
+                Debug.Log("ï¿½Xï¿½Rï¿½Aï¿½ï¿½ï¿½M " + STATISTICS_NAME + "__playerScore: " + playerScore);
             },
             error =>
             {
@@ -240,10 +240,10 @@ public class PlayFabLogin : MonoBehaviour
 
     void OnError(PlayFabError error)
     {
-        Debug.Log("¸”s");
+        Debug.Log("ï¿½ï¿½ï¿½s");
     }
 
-    //Playerƒl[ƒ€‚ğİ’è
+    //Playerï¿½lï¿½[ï¿½ï¿½ï¿½ï¿½İ’ï¿½
     public void SetPlayerDisplayName(string displayName)
     {
         Debug.Log(displayName);
@@ -255,7 +255,7 @@ public class PlayFabLogin : MonoBehaviour
             },
             result =>
             {
-                Debug.Log("–¼‘O•ÏX‚Å‚«‚Ü‚µ‚½");
+                Debug.Log("ï¿½ï¿½ï¿½Oï¿½ÏXï¿½Å‚ï¿½ï¿½Ü‚ï¿½ï¿½ï¿½");
             },
             error =>
             {
@@ -264,10 +264,10 @@ public class PlayFabLogin : MonoBehaviour
         );
     }
 
-    #region •Û—¯
+    #region ï¿½Û—ï¿½
 
     /// <summary>
-    /// ƒ‰ƒ“ƒLƒ“ƒO(ƒŠ[ƒ_[ƒ{[ƒh)‚ğæ“¾
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½Lï¿½ï¿½ï¿½O(ï¿½ï¿½ï¿½[ï¿½_ï¿½[ï¿½{ï¿½[ï¿½h)ï¿½ï¿½ï¿½æ“¾
     /// </summary>
     public void GetLeaderboard(int quest)
     {
@@ -287,23 +287,21 @@ public class PlayFabLogin : MonoBehaviour
 
         RankDataQuestText.text = STATISTICS_NAME;
 
-        //GetLeaderboardRequest‚ÌƒCƒ“ƒXƒ^ƒ“ƒX‚ğ¶¬
+        //GetLeaderboardRequestï¿½ÌƒCï¿½ï¿½ï¿½Xï¿½^ï¿½ï¿½ï¿½Xï¿½ğ¶ï¿½
         var request = new GetLeaderboardRequest
         {
-            StatisticName = STATISTICS_NAME, //ƒ‰ƒ“ƒLƒ“ƒO–¼(“Œvî•ñ–¼)
-            StartPosition = 0,                 //‰½ˆÊˆÈ~‚Ìƒ‰ƒ“ƒLƒ“ƒO‚ğæ“¾‚·‚é‚©
-            MaxResultsCount = 10                  //ƒ‰ƒ“ƒLƒ“ƒOƒf[ƒ^‚ğ‰½Œæ“¾‚·‚é‚©(Å‘å100)
+            StatisticName = STATISTICS_NAME, //ï¿½ï¿½ï¿½ï¿½ï¿½Lï¿½ï¿½ï¿½Oï¿½ï¿½(ï¿½ï¿½ï¿½vï¿½ï¿½ï¿½)
+            StartPosition = 0,                 //ï¿½ï¿½ï¿½ÊˆÈ~ï¿½Ìƒï¿½ï¿½ï¿½ï¿½Lï¿½ï¿½ï¿½Oï¿½ï¿½ï¿½æ“¾ï¿½ï¿½ï¿½é‚©
+            MaxResultsCount = 10                  //ï¿½ï¿½ï¿½ï¿½ï¿½Lï¿½ï¿½ï¿½Oï¿½fï¿½[ï¿½^ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½æ“¾ï¿½ï¿½ï¿½é‚©(ï¿½Å‘ï¿½100)
         };
 
-        //ƒ‰ƒ“ƒLƒ“ƒO(ƒŠ[ƒ_[ƒ{[ƒh)‚ğæ“¾
-        Debug.Log($"ƒ‰ƒ“ƒLƒ“ƒO(ƒŠ[ƒ_[ƒ{[ƒh)‚Ìæ“¾ŠJn");
+        //ï¿½ï¿½ï¿½ï¿½ï¿½Lï¿½ï¿½ï¿½O(ï¿½ï¿½ï¿½[ï¿½_ï¿½[ï¿½{ï¿½[ï¿½h)ï¿½ï¿½ï¿½æ“¾
         PlayFabClientAPI.GetLeaderboard(request, OnGetLeaderboardSuccess, OnGetLeaderboardFailure);
     }
 
-    //ƒ‰ƒ“ƒLƒ“ƒO(ƒŠ[ƒ_[ƒ{[ƒh)‚Ìæ“¾¬Œ÷
+    //ï¿½ï¿½ï¿½ï¿½ï¿½Lï¿½ï¿½ï¿½O(ï¿½ï¿½ï¿½[ï¿½_ï¿½[ï¿½{ï¿½[ï¿½h)ï¿½Ìæ“¾ï¿½ï¿½ï¿½ï¿½
     public void OnGetLeaderboardSuccess(GetLeaderboardResult result)
     {
-        Debug.Log($"ƒ‰ƒ“ƒLƒ“ƒO(ƒŠ[ƒ_[ƒ{[ƒh)‚Ìæ“¾‚É¬Œ÷‚µ‚Ü‚µ‚½");
 
         foreach (Transform item in rowsParent)
         {
@@ -311,7 +309,7 @@ public class PlayFabLogin : MonoBehaviour
         }
 
 
-        //result.Leaderboard‚ÉŠe‡ˆÊ‚Ìî•ñ(PlayerLeaderboardEntry)‚ª“ü‚Á‚Ä‚¢‚é
+        //result.Leaderboardï¿½ÉŠeï¿½ï¿½ï¿½Ê‚Ìï¿½ï¿½(PlayerLeaderboardEntry)ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½
         //_rankingText.text = "";
         foreach (var entry in result.Leaderboard)
         {
@@ -321,18 +319,18 @@ public class PlayFabLogin : MonoBehaviour
             texts[1].text = entry.DisplayName;
             texts[2].text = entry.StatValue.ToString();
 
-            //_rankingText.text += $"\n‡ˆÊ : {entry.Position}, ƒXƒRƒA : {entry.StatValue}, –¼‘O : {entry.DisplayName}, ID : {entry.PlayFabId}";
+            //_rankingText.text += $"\nï¿½ï¿½ï¿½ï¿½ : {entry.Position}, ï¿½Xï¿½Rï¿½A : {entry.StatValue}, ï¿½ï¿½ï¿½O : {entry.DisplayName}, ID : {entry.PlayFabId}";
             Debug.Log(entry.Position);
         }
     }
 
-    //ƒ‰ƒ“ƒLƒ“ƒO(ƒŠ[ƒ_[ƒ{[ƒh)‚Ìæ“¾¸”s
+    //ï¿½ï¿½ï¿½ï¿½ï¿½Lï¿½ï¿½ï¿½O(ï¿½ï¿½ï¿½[ï¿½_ï¿½[ï¿½{ï¿½[ï¿½h)ï¿½Ìæ“¾ï¿½ï¿½ï¿½s
     private void OnGetLeaderboardFailure(PlayFabError error)
     {
-        Debug.LogError($"ƒ‰ƒ“ƒLƒ“ƒO(ƒŠ[ƒ_[ƒ{[ƒh)‚Ìæ“¾‚É¸”s‚µ‚Ü‚µ‚½\n{error.GenerateErrorReport()}");
+        //Debug.LogError($"ï¿½ï¿½ï¿½ï¿½ï¿½Lï¿½ï¿½ï¿½O(ï¿½ï¿½ï¿½[ï¿½_ï¿½[ï¿½{ï¿½[ï¿½h)ï¿½Ìæ“¾ï¿½Éï¿½ï¿½sï¿½ï¿½ï¿½Ü‚ï¿½ï¿½ï¿½\n{error.GenerateErrorReport()}");
     }
 
-    #endregion •Û—¯
+    #endregion ï¿½Û—ï¿½
 
 }
 

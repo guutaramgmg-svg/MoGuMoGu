@@ -20,10 +20,10 @@ public class Slot : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IBegi
     [SerializeField]
     protected Image itemImage;
 
-    //•¡»ƒIƒuƒWƒFƒNƒg
+    //ï¿½ï¿½ï¿½ï¿½ï¿½Iï¿½uï¿½Wï¿½Fï¿½Nï¿½g
     private GameObject draggingObj;
 
-    //•¡»Œ³ƒIƒuƒWƒFƒNƒg
+    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Iï¿½uï¿½Wï¿½Fï¿½Nï¿½g
     [SerializeField]
     private GameObject itemImageObj;
 
@@ -32,22 +32,22 @@ public class Slot : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IBegi
     public int slotID;
 
 
-    //nullƒAƒCƒeƒ€‚Ìê‡AˆÚ“®‚Å‚«‚È‚­‚³‚¹‚½
+    //nullï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½Ìê‡ï¿½Aï¿½Ú“ï¿½ï¿½Å‚ï¿½ï¿½È‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public bool nullItem;
 
-    //Ú×ŠÖ˜A
+    //ï¿½Ú×ŠÖ˜A
     public bool DetailOpen;
     private string ItemName;
     private Sprite ItemImage;
 
-    //ƒp[ƒgƒi[ŠÖ˜A
+    //ï¿½pï¿½[ï¿½gï¿½iï¿½[ï¿½Ö˜A
     public GameObject Partner;
     public bool isPartner = false;
 
 
     public Item MyItem { get => item; protected set => item = value; }
 
-    //ƒNƒŠƒbƒN‘€ìŠÖ˜A
+    //ï¿½Nï¿½ï¿½ï¿½bï¿½Nï¿½ï¿½ï¿½ï¿½Ö˜A
     Coroutine PressCorutine;
     bool isPressDown = false;
     bool isDoubleClick = false;
@@ -59,14 +59,14 @@ public class Slot : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IBegi
         DelSelect = false;
         slotGrid = transform.parent.gameObject;
 
-        //‰Šú‰»@[[ƒnƒ“ƒh‚Ìİ’è
-        canvasTransform = FindObjectOfType<Canvas>().transform;
-        hand = FindObjectOfType<Hand>();
+        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½@ï¿½[ï¿½[ï¿½nï¿½ï¿½ï¿½hï¿½Ìİ’ï¿½
+        canvasTransform = FindAnyObjectByType<Canvas>().transform;
+        hand = FindAnyObjectByType<Hand>();
         if (MyItem == null) itemImage.color = new Color(0, 0, 0, 0);
     }
 
 
-    //ƒAƒCƒeƒ€Ú×Šm”F
+    //ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½Ú×Šmï¿½F
     public void DetailON()
     {
         Debug.Log(item.MyItemName);
@@ -78,7 +78,7 @@ public class Slot : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IBegi
         slotGrid.GetComponent<SlotGrid>().ItemDetailOFF();
     }
 
-    //ƒAƒCƒeƒ€íœŠm”F
+    //ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½íœï¿½mï¿½F
     public void DelSelectON()
     {
         Del.SetActive(false);
@@ -94,7 +94,7 @@ public class Slot : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IBegi
     public void PartnerSet()
     {
         isPartner = true;
-        //‘¼‚ÌƒAƒCƒeƒ€‚ğŠm”F‚µ‚ÄƒZƒbƒg‚ğŠO‚·B
+        //ï¿½ï¿½ï¿½ÌƒAï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½mï¿½Fï¿½ï¿½ï¿½ÄƒZï¿½bï¿½gï¿½ï¿½ï¿½Oï¿½ï¿½ï¿½B
         Partner.SetActive(true);
     }
 
@@ -113,22 +113,22 @@ public class Slot : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IBegi
 
             if (isDoubleClick)
             {
-                Debug.Log("ƒ_ƒuƒ‹ƒNƒŠƒbƒN");
+                Debug.Log("ï¿½_ï¿½uï¿½ï¿½ï¿½Nï¿½ï¿½ï¿½bï¿½N");
                 isDoubleClick = false;
 
                 PartnerSet();
 
             }
             isDoubleClick = true;
-            Debug.Log("’Z‚¢ƒ^ƒbƒv");
+            Debug.Log("ï¿½Zï¿½ï¿½ï¿½^ï¿½bï¿½v");
 
         }
-        Debug.Log("ƒNƒŠƒbƒN‚ªŠO‚ê‚½‚æ");
+        Debug.Log("ï¿½Nï¿½ï¿½ï¿½bï¿½Nï¿½ï¿½ï¿½Oï¿½ê‚½ï¿½ï¿½");
 
     }
     public void OnPointerDown(PointerEventData eventData)
     {
-        Debug.Log("ƒNƒŠƒbƒN‚³‚ê‚½‚æ");
+        Debug.Log("ï¿½Nï¿½ï¿½ï¿½bï¿½Nï¿½ï¿½ï¿½ê‚½ï¿½ï¿½");
         if (slotGrid.GetComponent<SlotGrid>().ModeType)
         {
             if (item.MyItemNo == 0)
@@ -162,21 +162,21 @@ public class Slot : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IBegi
 
     IEnumerator TimeForPointerDown()
     {
-        //ƒvƒŒƒXŠJn
+        //ï¿½vï¿½ï¿½ï¿½Xï¿½Jï¿½n
         isPressDown = true;
-        //‘Ò‹@ŠÔ
+        //ï¿½Ò‹@ï¿½ï¿½ï¿½ï¿½
         yield return new WaitForSeconds(pressTime);
 
 
-        //‰Ÿ‚³‚ê‚½‚Ü‚Ü‚È‚ç’·‰Ÿ‚µ
+        //ï¿½ï¿½ï¿½ï¿½ï¿½ê‚½ï¿½Ü‚Ü‚È‚ç’·ï¿½ï¿½ï¿½ï¿½
         if (isPressDown)
         {
             isDoubleClick = false;
-            Debug.Log("’·‰Ÿ‚µ");
+            Debug.Log("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
             DetailON();
         }
 
-        //ƒvƒŒƒXˆ—I—¹
+        //ï¿½vï¿½ï¿½ï¿½Xï¿½ï¿½ï¿½ï¿½ï¿½Iï¿½ï¿½
         isPressDown = false;
     }
 
@@ -198,23 +198,23 @@ public class Slot : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IBegi
         nullItem = false;
 
 
-        //ƒAƒCƒeƒ€‚ª“ü‚Á‚Ä‚é‚©Šm”F
+        //ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä‚é‚©ï¿½mï¿½F
         if (MyItem == null) return;
-        Debug.Log("ƒhƒ‰ƒbƒOŠJn");
+        Debug.Log("ï¿½hï¿½ï¿½ï¿½bï¿½Oï¿½Jï¿½n");
         DetailOFF();
 
         //       DetailOpen = false;
 
-        //ƒAƒCƒeƒ€‚ÌƒCƒ[ƒW‚ğ•¡»
+        //ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ÌƒCï¿½ï¿½ï¿½[ï¿½Wï¿½ğ•¡ï¿½
         draggingObj = Instantiate(itemImageObj, canvasTransform);
 
-        //•¡»‚ğÅ‘O–Ê‚É”z’u
+        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å‘Oï¿½Ê‚É”zï¿½u
         draggingObj.transform.SetAsLastSibling();
 
-        //•¡»Œ³‚ÌF‚ğˆÃ‚­‚·‚é
+        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÌFï¿½ï¿½ï¿½Ã‚ï¿½ï¿½ï¿½ï¿½ï¿½
         itemImage.color = Color.gray;
 
-        //’‡‰îl‚ÉƒAƒCƒeƒ€‚ğ“n‚·
+        //ï¿½ï¿½ï¿½ï¿½lï¿½ÉƒAï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½nï¿½ï¿½
         hand.SetGrabbingItemStart(MyItem, slotID);
 
     }
@@ -239,12 +239,12 @@ public class Slot : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IBegi
 
 
         if (MyItem == null) return;
-        Debug.Log("ƒhƒ‰ƒbƒO’†");
+        Debug.Log("ï¿½hï¿½ï¿½ï¿½bï¿½Oï¿½ï¿½");
 
         //       DetailOpen = false;
 
-        //ƒ}ƒ‹ƒ`ƒ^ƒbƒv‚É‘Î‰‚·‚éˆ×eventData‚ğg‚¤
-        //•¡»‚ğƒ|ƒCƒ“ƒ^[‚ğ’Ç]
+        //ï¿½}ï¿½ï¿½ï¿½`ï¿½^ï¿½bï¿½vï¿½É‘Î‰ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½eventDataï¿½ï¿½ï¿½gï¿½ï¿½
+        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½|ï¿½Cï¿½ï¿½ï¿½^ï¿½[ï¿½ï¿½Ç]
         draggingObj.transform.position
             = eventData.position + new Vector2(20, 20);
     }
@@ -262,10 +262,10 @@ public class Slot : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IBegi
 
         if (!hand.IsHavingItem()) return;
 
-        //’‡‰îl‚©‚çƒAƒCƒeƒ€‚ğó‚¯æ‚é
+        //ï¿½ï¿½ï¿½ï¿½lï¿½ï¿½ï¿½ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½ó‚¯ï¿½ï¿½
         Item gotItem = hand.GetGrabbingItem();
 
-        //‚à‚Æ‚à‚Æ‚Á‚Ä‚¢‚½ƒAƒCƒeƒ€‚ğ’‡‰îl‚É“n‚·
+        //ï¿½ï¿½ï¿½Æ‚ï¿½ï¿½Æï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ğ’‡‰ï¿½lï¿½É“nï¿½ï¿½
         hand.SetGrabbingItemEnd(MyItem, slotID);
         SetItem(gotItem);
 
@@ -293,7 +293,7 @@ public class Slot : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IBegi
 
         Destroy(draggingObj);
 
-        //’‡‰îl‚©‚çƒAƒCƒeƒ€‚ğó‚¯æ‚é
+        //ï¿½ï¿½ï¿½ï¿½lï¿½ï¿½ï¿½ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½ó‚¯ï¿½ï¿½
 
         Item gotItem = hand.GetGrabbingItem();
         SetItem(gotItem);
