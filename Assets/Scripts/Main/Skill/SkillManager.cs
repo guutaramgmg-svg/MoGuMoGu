@@ -4,18 +4,18 @@ using UnityEngine;
 
 public class SkillManager : MonoBehaviour
 {
-    //�r��
+    //スキル用ボール
     //[SerializeField] GameObject SKballPrefab = default;
 
     public int SkNo;
     public int bonus;
+
+    // 生成するオブジェクト
     public GameObject obj;
+
+    // 生成位置
     public Transform tran;
     public GameSystem gameSystem;
-
-
- //   int[] SK01_RN01 = default;
-
 
     #region SK01
     public GameObject SK01_BG;
@@ -25,11 +25,13 @@ public class SkillManager : MonoBehaviour
     {
         SK01_BG.SetActive(false);
     }
-    //�X�L�����J�n����
+
+    /// <summary>
+    /// スキルスタート
+    /// </summary>
+    /// <param name="skillNo"></param>
     public void SkillStart(int skillNo)
     {
-//        SkNo = skillNo;
-        Debug.Log("skill�X�^�[�g");
         StartCoroutine(SkillBegin(skillNo));
     }
 
@@ -56,39 +58,16 @@ public class SkillManager : MonoBehaviour
             }
 
             yield return new WaitForSeconds(1);
-
- //           Vector2 pos = new Vector2(Random.Range(-0.2f, 0.2f), 8f);
-//            GameObject SKball = Instantiate(SKballPrefab, pos, Quaternion.identity);
-
-            
-
-
             yield return new WaitForSeconds(1);
-
-
-
-
-
             bonusPoint = 1;
-
         }
-
-
-
         yield return new WaitForSeconds(10);
-
         SkillEnd(bonusPoint, skillNo);
     }
 
     public void SkillEnd(int bonus,int skillNo)
     {
         gameSystem.SkillEnd(bonus);
-
         SK01_BG.SetActive(false);
-
-       
-
-
-
     }
 }

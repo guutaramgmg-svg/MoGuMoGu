@@ -4,15 +4,15 @@ using UnityEngine;
 
 public class SoundManager : MonoBehaviour
 {
-    // ����炷
-    // �EAudioSource : �X�s�[�J�[
-    // �EAudioClip : CD/�J�Z�b�g
+    // 音声
+    // AudioSource : スピーカー
+    // AudioClip   : CDや音声データ
 
     // BGM
     [SerializeField] AudioSource audioSourceBGM = default;
     [SerializeField] AudioClip[] audioClips = default;
 
-    //SE
+    //SE (効果音)
     [SerializeField] AudioSource audioSourceSE = default;
     [SerializeField] AudioClip[] seClips = default;
 
@@ -24,16 +24,11 @@ public class SoundManager : MonoBehaviour
 
     public enum SE
     {
-        Touch, //Ball�ɐG�ꂽ���̉�
-        Destroy,//Ball�������鎞�̉�
+        Touch, //Ballに触れた時の音
+        Destroy,//Ballを消した時の音
     }
 
-
-    // �V���O���g���ɂ��Ă��
-    //�E�Q�[�����ɂ����P�����̂���
-
-    public static SoundManager instance;
-    
+    public static SoundManager instance;    
     private void Awake()
     {
         if(instance == null)
@@ -54,6 +49,10 @@ public class SoundManager : MonoBehaviour
 
     public void PlayBGM(BGM bgm)
     {
+        if(audioSourceBGM.clip == audioClips[(int)bgm])
+        {
+            return;
+        }        
         audioSourceBGM.clip = audioClips[(int)bgm];
         audioSourceBGM.Play();
     }

@@ -5,17 +5,16 @@ using UnityEngine.UI;
 
 public class SkillScrollBar : MonoBehaviour
 {
-
+    // スキルゲージのImage
     public Image skillScrollBar;
 
+    // 現在のスキルポイント
     public float skillPoint;
-    /*
-    void Update()
-    {
-        skillScrollBar.fillAmount = skillPoint / 214f;
-    }
-    */
 
+    /// <summary>
+    /// スキルポイント増加
+    /// </summary>
+    /// <param name="point"></param>
     public void Up(int point)
     {
         if(skillPoint <= 214f) {
@@ -24,6 +23,10 @@ public class SkillScrollBar : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// スキルポイント減少
+    /// </summary>
+    /// <param name="point"></param>
     public void Down(int point)
     {
         if (skillPoint >= 0)
@@ -32,9 +35,12 @@ public class SkillScrollBar : MonoBehaviour
             skillScrollBar.fillAmount = skillPoint / 214f;
         }
 
-
     }
-
+    
+    /// <summary>
+    /// 最大値に達しているか確認 
+    /// </summary>
+    /// <returns></returns>
     public bool MaxCheck()
     {
 
@@ -46,6 +52,9 @@ public class SkillScrollBar : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// スキルゲージゼロにする
+    /// </summary>
     public void Zero()
     {
         skillPoint = 0;

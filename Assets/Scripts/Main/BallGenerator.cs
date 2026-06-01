@@ -44,8 +44,7 @@ public class BallGenerator : MonoBehaviour
             // ランダムな位置にボール生成
             Vector2 pos = new Vector2(Random.Range(-0.2f, 0.2f), 8f);
             GameObject ball = Instantiate(ballPrefab, pos, Quaternion.identity);
-
-
+            
             int ballID;
 
             // 装備なしの場合はID0を除外
@@ -63,7 +62,6 @@ public class BallGenerator : MonoBehaviour
             {
                 ballID = -1;
                 ball.GetComponent<SpriteRenderer>().sprite = bombSprites;
-
             }
             else
             {

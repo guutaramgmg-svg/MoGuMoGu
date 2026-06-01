@@ -5,36 +5,36 @@ using UnityEngine;
 [CreateAssetMenu]
 public class ParamsSO : ScriptableObject
 {
-    [Header("‰Šú‚Ìƒ{[ƒ‹‚Ì”")]
+    [Header("åˆæœŸãƒœãƒ¼ãƒ«æ•°")]
     public int initBallCount;
-    [Header("ƒ{[ƒ‹‚ğÁ‚µ‚½‚Ì“¾“_")]
+    [Header("ãƒœãƒ¼ãƒ«å‰Šé™¤æ™‚ã®å¾—ç‚¹")]
     public int scorePoint;
-    [Header("ƒ{[ƒ‹‚Ì”»’è‹——£")]
+    [Header("ãƒœãƒ¼ãƒ«ã®é…ç½®é–“éš”")]
     public float ballDistance;
-    [Header("Bomb‚Ì”ÍˆÍ")]
+    [Header("Bombã®å½±éŸ¿ç¯„å›²")]
     [Range(1, 10)]
     public float bombRange;
-    [Header("sill‚Ì”ÍˆÍ")]
+    [Header("sillã®ç¯„å›²")]
     [Range(1, 10)]
     public float skillRange;
-    [Header("ƒ{ƒ€‚ÌŠm—¦")]
+    [Header("Bombå‡ºç¾ç‡")]
     public int bombProbability;
 
-    //MyScriptableObject‚ª•Û‘¶‚µ‚Ä‚ ‚éêŠ‚ÌƒpƒX
+    // Resourcesãƒ•ã‚©ãƒ«ãƒ€å†…ã®ParamsSOã®ãƒ‘ã‚¹
     public const string PATH = "ParamsSO";
 
-    //MyScriptableObject‚ÌÀ‘Ì
+    // ParamsSOã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
     private static ParamsSO _entity;
     public static ParamsSO Entity
     {
         get
         {
-            //‰ƒAƒNƒZƒX‚Éƒ[ƒh‚·‚é
+            // åˆå›ã‚¢ã‚¯ã‚»ã‚¹æ™‚ã«ãƒ­ãƒ¼ãƒ‰ã™ã‚‹
             if (_entity == null)
             {
                 _entity = Resources.Load<ParamsSO>(PATH);
 
-                //ƒ[ƒho—ˆ‚È‚©‚Á‚½ê‡‚ÍƒGƒ‰[ƒƒO‚ğ•\¦
+                // ãƒ­ãƒ¼ãƒ‰ã§ããªã‹ã£ãŸå ´åˆã¯ã‚¨ãƒ©ãƒ¼ãƒ­ã‚°ã‚’è¡¨ç¤º
                 if (_entity == null)
                 {
                     Debug.LogError(PATH + " not found");
